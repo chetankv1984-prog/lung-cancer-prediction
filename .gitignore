@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.dist/
+generated_reports/
+submission/
+~$*
+.github/modernize/
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,5 @@
+{% extends "report_base.html" %}{% block c %}
+<div class="v {{ r.risk }}"><strong>{{ r.risk }} risk</strong>. The model is {{ '%.1f'|format(r.confidence*100) }}% sure the risk is {{ r.risk }}.</div>
+<p>The model's cancer score for these answers is <strong>{{ '%.1f'|format(r.probability*100) }}%</strong>. A score of 50% or more counts as High risk.{% if 'YES' not in row.values() %} Every answer here is No, but everyone in the survey answered Yes at least twice, so the model has not seen a patient like this and its score is only a rough guess.{% endif %}</p>
+<h2>Risk factors reported</h2><table>{% for n, v, m in r.groups %}<tr><td>{{ n }}</td><td>{{ v }} of {{ m }}</td></tr>{% endfor %}<tr><th>Total risk score</th><th>{{ '%g'|format(r.score) }} of {{ '%g'|format(max_score) }}</th></tr></table>
+<h2>Answers</h2><table>{% for k, v in row.items() %}<tr><td>{{ label(k) }}</td><td>{{ {'YES':'Yes','NO':'No','M':'Male','F':'Female'}.get(v, v) }}</td></tr>{% endfor %}</table>{% endblock %}

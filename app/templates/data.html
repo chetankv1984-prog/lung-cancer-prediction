@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Data charts | LungCheck{% endblock %}
+{% block body %}
+<h1>What the survey data shows</h1>
+<p class="lead">{{ d.rows }} records and {{ d.columns }} columns, with {{ d.missing }} missing values and {{ d.duplicates }} repeated rows. {{ d.yes }} records are lung cancer cases and {{ d.no }} are not.</p>
+<div class="figs">{% for f, t in charts %}<figure><a href="{{ url_for('figure', name=f) }}"><img loading="lazy" src="{{ url_for('figure', name=f) }}" alt="{{ t }}"></a><figcaption>{{ t }}</figcaption></figure>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% macro yn(name, opts) %}<div class="seg">{% for v, t in opts %}<label><input type="radio" name="{{ name }}" value="{{ v }}" required {% if values.get(name) == v %}checked{% endif %}><span>{{ t }}</span></label>{% endfor %}</div>{% endmacro %}
+{% block body %}
+<h1>Check lung cancer risk from a short survey</h1>
+<p class="lead">Answer all 15 questions. The {{ best_model }} model returns a High or Low risk with its confidence, and writes a report you can download.</p>
+{% if errors %}<div class="error" role="alert"><strong>Please fix the following:</strong><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="{{ url_for('predict') }}" id="f">
+<div class="form">
+<fieldset><legend>About the patient</legend>
+<div class="q" role="radiogroup" aria-label="Gender"><span>Gender</span>{{ yn('gender', [('M','Male'),('F','Female')]) }}</div>
+<div class="q"><label for="age">Age in years</label><input id="age" type="number" name="age" min="1" max="120" step="1" required value="{{ values.get('age','') }}"></div>
+</fieldset>
+{% for title, qs in sections %}<fieldset><legend>{{ title }}</legend>{% for name, text in qs %}
+<div class="q" role="radiogroup" aria-label="{{ text }}"><span>{{ text }}</span>{{ yn(name, [('YES','Yes'),('NO','No')]) }}</div>{% endfor %}</fieldset>{% endfor %}
+</div>
+<div class="row"><button class="btn">Predict risk</button>
+<button class="btn alt" type="button" data-fill="high">Fill example: many symptoms</button>
+<button class="btn alt" type="button" data-fill="low">Fill example: few symptoms</button></div>
+</form>
+<section class="card"><h2 style="margin-top:0">Want to talk to a doctor?</h2>
+<p>You can go straight to the demo hospital without doing the risk check.</p>
+<a class="btn alt" href="{{ url_for('hospital') }}">Consult a doctor (demo hospital)</a></section>
+<script>
+const examples = {
+  high: {gender:'M', age:68, no:['peer_pressure','anxiety']},
+  low: {gender:'F', age:45, yes:['coughing']}
+};
+document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => {
+  const e = examples[b.dataset.fill], f = document.getElementById('f');
+  f.querySelectorAll('input[type=radio]').forEach(i => {
+    const yes = e.yes ? e.yes.includes(i.name) : !e.no.includes(i.name);
+    i.checked = i.name === 'gender' ? i.value === e.gender : (i.value === 'YES') === yes;
+  });
+  f.age.value = e.age;
+});
+</script>
+{% endblock %}

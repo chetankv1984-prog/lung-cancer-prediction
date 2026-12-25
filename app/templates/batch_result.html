@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Batch results | LungCheck{% endblock %}
+{% block body %}
+<h1>{{ s.high }} of {{ s.total }} patients are high risk</h1>
+<p class="lead">{{ s.low }} low risk.{% if s.incomplete %} {{ s.incomplete }} had blank answers that were filled with typical values.{% endif %}</p>
+<div class="row"><a class="btn" href="{{ url_for('report', rid=rid, ext='html') }}?download">Download HTML report</a><a class="btn alt" href="{{ url_for('report', rid=rid, ext='csv') }}">Download CSV</a><a class="btn alt" href="{{ url_for('batch') }}">Upload another file</a></div>
+<div class="card scroll"><table><thead><tr><th>Patient</th><th class="n">Age</th><th>Gender</th><th>Risk</th><th class="n">Confidence in this result</th><th class="n">Risk score (of {{ '%g'|format(max_score) }})</th><th class="n">Blank answers</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td class="n">{{ r.age }}</td><td>{{ r.gender }}</td><td><span class="tag {{ r.risk }}">{{ '▲' if r.risk == 'High' else '▼' }} {{ r.risk }}</span></td><td class="n">{{ '%.1f'|format(r.confidence*100) }}%</td><td class="n">{{ '%g'|format(r.score) }}</td><td class="n">{{ r.missing }}</td></tr>{% endfor %}
+</tbody></table></div>{% if s.total > rows|length %}<p>Showing the first {{ rows|length }}. The downloads contain all {{ s.total }}.</p>{% endif %}
+{% endblock %}

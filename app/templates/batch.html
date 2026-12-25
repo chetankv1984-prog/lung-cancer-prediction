@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Check many patients | LungCheck{% endblock %}
+{% block body %}
+<h1>Check many patients at once</h1>
+<p class="lead">Upload a CSV with one patient per row. You get a High or Low risk for each, a CSV of results and an HTML report.</p>
+{% if error %}<div class="error" role="alert"><strong>The file was not processed.</strong> {{ error }}</div>{% endif %}
+<form class="card" method="post" enctype="multipart/form-data"><label for="file"><strong>CSV file</strong> (up to 5,000 patients, 2 MB)</label>
+<div class="row"><input id="file" type="file" name="file" accept=".csv,text/csv" required><button class="btn">Predict all</button></div></form>
+<div class="row"><a class="btn alt" href="{{ url_for('sample') }}">Download sample file</a><a class="btn alt" href="{{ url_for('template') }}">Download empty template</a></div>
+<h2>What the file needs</h2>
+<ul><li>These columns, in any order: {% for c in columns %}<code>{{ c }}</code> {% endfor %}</li>
+<li>Gender as M or F. Other answers as YES/NO, 1/2 (1 = No, 2 = Yes, as in the original dataset) or 0/1. Use one style per file.</li>
+<li>An optional <code>patient_id</code> column. Avoid names or other personal details.</li>
+<li>Blank answers are filled with the typical value from the training data, and those patients are marked.</li></ul>
+{% endblock %}

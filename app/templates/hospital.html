@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}City Care Demo Hospital | LungCheck{% endblock %}
+{% block body %}
+<p class="demo" role="note"><strong>Demo page.</strong> This hospital and its doctors are made up for a student project. No real appointment can be booked here. If you have symptoms, contact a real doctor or hospital.</p>
+{% if booked %}<section class="verdict Low" role="status"><div><h1>Demo appointment confirmed</h1>
+<p>{{ booked.doctor.name }}, {{ booked.doctor.role }}<br>{{ booked.day }} at {{ booked.time }}</p><p>This is only an example. Nothing was saved or sent, and no doctor is expecting you.</p></div></section>
+<div class="row"><a class="btn" href="{{ url_for('hospital') }}">Book another demo appointment</a><a class="btn alt" href="{{ url_for('index') }}">Back to the risk check</a></div>
+{% else %}
+<h1>City Care Demo Hospital</h1>
+<p class="lead">Chest and lung clinic. Choose a doctor, a day and a time.</p>
+{% if errors %}<div class="error" role="alert"><strong>Please fix the following:</strong><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="{{ url_for('hospital') }}">
+<fieldset><legend>Doctor</legend><div class="docs">{% for id, d in doctors.items() %}
+<label class="doc"><input type="radio" name="doctor" value="{{ id }}" required {% if values.get('doctor') == id %}checked{% endif %}><span><strong>{{ d.name }}</strong><br>{{ d.role }}<br><small>{{ d.about }}</small></span></label>{% endfor %}</div></fieldset>
+<fieldset><legend>Day and time</legend>
+<div class="q"><label for="day">Day</label><input id="day" type="date" name="day" min="{{ first }}" max="{{ last }}" value="{{ values.get('day', '') }}" required></div>
+<div class="q"><label for="time">Time</label><select id="time" name="time" required><option value="">Choose a time</option>{% for t in times %}<option {% if values.get('time') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div></fieldset>
+<div class="row"><button class="btn">Book demo appointment</button><a class="btn alt" href="{{ url_for('index') }}">Back to the risk check</a></div>
+</form>{% endif %}
+{% endblock %}

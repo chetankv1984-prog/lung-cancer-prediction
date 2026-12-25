@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Lung cancer risk check{% endblock %}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><div class="wrap"><a class="brand" href="{{ url_for('index') }}">LungCheck</a>
+<nav aria-label="Main">{% for ep, text in [('index','Check one patient'),('batch','Check many (CSV)'),('hospital','Consult a doctor'),('results','Model results'),('data','Data charts')] %}
+<a href="{{ url_for(ep) }}" {% if request.endpoint == ep or (ep == 'index' and request.endpoint == 'predict') %}aria-current="page"{% endif %}>{{ text }}</a>{% endfor %}</nav></div></header>
+<main class="wrap">{% block body %}{% endblock %}</main>
+<footer><div class="wrap">Student machine-learning project. It is not a medical device and cannot diagnose or rule out cancer. If you have symptoms or concerns, see a doctor.</div></footer>
+</body></html>

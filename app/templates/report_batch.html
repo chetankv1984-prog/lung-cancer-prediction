@@ -1,0 +1,3 @@
+{% extends "report_base.html" %}{% block c %}
+<h2>Summary</h2><p>{{ s.total }} patients: <strong>{{ s.high }} high risk</strong>, {{ s.low }} low risk. {{ s.incomplete }} had blank answers that were filled with typical values.</p>
+<table><thead><tr><th>Patient</th><th>Age</th><th>Gender</th><th>Risk</th><th>Confidence in this result</th><th>Risk score (of {{ '%g'|format(max_score) }})</th><th>Blank</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.age }}</td><td>{{ r.gender }}</td><td><span class="t {{ r.risk }}">{{ r.risk }}</span></td><td>{{ '%.1f'|format(r.confidence*100) }}%</td><td>{{ '%g'|format(r.score) }}</td><td>{{ r.missing }}</td></tr>{% endfor %}</tbody></table>{% endblock %}

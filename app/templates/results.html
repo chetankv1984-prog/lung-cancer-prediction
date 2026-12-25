@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Model results | LungCheck{% endblock %}
+{% block body %}
+{% set b = m.models[m.best_model] %}{% set names = {'accuracy':'Accuracy','precision':'Precision','recall':'Recall','f1':'F1-score','roc_auc':'ROC-AUC','balanced_accuracy':'Balanced accuracy'} %}
+<h1>{{ m.best_model }} is {{ '%.1f'|format(b.test.accuracy*100) }}% accurate on unseen patients</h1>
+<p class="lead">Both models were tested on {{ m.data.test }} records kept aside from training. Always answering "cancer" would already score {{ '%.1f'|format(m.baseline_accuracy*100) }}%, so ROC-AUC and balanced accuracy say more than accuracy here.</p>
+<div class="card scroll"><table><thead><tr><th>Measure</th>{% for n in m.models %}<th class="n">{{ n }}, test</th><th class="n">{{ n }}, 5-fold CV</th>{% endfor %}<th class="n">Project target</th></tr></thead><tbody>
+{% for k, t in names.items() %}<tr><td>{{ t }}</td>{% for n, v in m.models.items() %}<td class="n">{{ '%.3f'|format(v.test[k]) }}</td><td class="n">{{ '%.3f'|format(v.cv[k].mean) }} ± {{ '%.3f'|format(v.cv[k].std) }}</td>{% endfor %}<td class="n">{% if k in m.targets %}{{ '%.2f'|format(m.targets[k]) }} ({{ 'met' if b.test[k] >= m.targets[k] else 'not met' }}){% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<p>The best model was chosen by cross-validated ROC-AUC on the training data, before looking at the test set.</p>
+{% set l = rb.leakage[m.best_model] %}
+<h2>Why SMOTE must stay inside each fold</h2>
+<p>If SMOTE runs before the folds are made, {{ m.best_model }} appears to reach {{ '%.1f'|format(l.leaky.accuracy*100) }}% accuracy and {{ '%.3f'|format(l.leaky.roc_auc) }} ROC-AUC. Done correctly, the same model gets {{ '%.1f'|format(l.leak_free.accuracy*100) }}% and {{ '%.3f'|format(l.leak_free.roc_auc) }}. The higher numbers are not real performance.</p>
+<div class="figs">{% for f, t in [('18_leakage_comparison','Correct and leaky cross-validation'),('19_repeated_splits','Accuracy over 30 random splits'),('13_confusion_matrices','Confusion matrices'),('12_roc_curves','ROC curves'),('16_model_comparison','Model comparison'),('17_cross_validation','Score in each fold'),('14_learning_curves','Learning curves'),('15_feature_importance','Top 15 features')] %}
+<figure><a href="{{ url_for('figure', name=f+'.png') }}"><img loading="lazy" src="{{ url_for('figure', name=f+'.png') }}" alt="{{ t }}"></a><figcaption>{{ t }}</figcaption></figure>{% endfor %}</div>
+{% endblock %}

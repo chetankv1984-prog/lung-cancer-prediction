@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}{{ r.risk }} risk | LungCheck{% endblock %}
+{% block body %}
+<section class="verdict {{ r.risk }}"><div><h1>{{ '▲' if r.risk == 'High' else '▼' }} {{ r.risk }} lung cancer risk</h1>
+<p>{% if r.risk == 'High' %}These answers look more like the lung cancer records in the survey. Please talk to a doctor about proper screening.{% else %}These answers look more like the records without lung cancer. The model does miss some cases, so see a doctor about any symptom that worries you.{% endif %}</p></div>
+<div class="big">{{ '%.1f'|format(r.confidence*100) }}%<small>sure the risk is {{ r.risk }}</small></div></section>
+<div class="row"><a class="btn" href="{{ url_for('report', rid=rid, ext='html') }}?download">Download HTML report</a>
+<a class="btn alt" href="{{ url_for('report', rid=rid, ext='html') }}">View report</a>
+<a class="btn alt" href="{{ url_for('index') }}">Check another patient</a></div>
+<section class="card"><h2 style="margin-top:0">Talk to a doctor</h2>
+<p>{% if r.risk == 'High' %}A High result means you should see a doctor soon. A lung specialist can examine you and decide whether you need a scan.{% else %}A Low result does not rule out lung cancer. See a doctor if you have a cough that will not go away, chest pain, breathlessness or any other worry.{% endif %}</p>
+<p><strong>Coughing up blood, severe chest pain or trouble breathing needs emergency care now.</strong></p>
+<a class="btn" href="{{ url_for('hospital') }}">Consult a doctor (demo hospital)</a></section>
+<div class="two"><section class="card"><h2>Risk factors reported</h2>
+{% for n, v, m in r.groups %}<div class="bar"><span>{{ n }}</span><div class="track"><i style="width:{{ (v/m*100)|round }}%"></i></div><span>{{ v }} / {{ m }}</span></div>{% endfor %}
+<p><strong>Total risk score: {{ '%g'|format(r.score) }} out of {{ '%g'|format(max_score) }}</strong></p></section>
+<section class="card"><h2>Answers used</h2><div class="scroll"><table>{% for k, v in row.items() %}<tr><td>{{ label(k) }}</td><td>{{ {'YES':'Yes','NO':'No','M':'Male','F':'Female'}.get(v, v) }}</td></tr>{% endfor %}</table></div></section></div>
+<p class="note">The model's cancer score for these answers is <strong>{{ '%.1f'|format(r.probability*100) }}%</strong>. A score of 50% or more counts as High risk.{% if 'YES' not in row.values() %} Every answer here is No, but everyone in the survey answered Yes at least twice, so the model has not seen a patient like this and its score is only a rough guess.{% endif %} This is the model's own score, not the real-world chance of having cancer. The survey it learned from is small, and 87% of its records are lung cancer cases.</p>
+{% endblock %}

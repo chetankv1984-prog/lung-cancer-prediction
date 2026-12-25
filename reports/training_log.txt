@@ -1,0 +1,23 @@
+Dataset: 309 x 16 | missing: 0 | duplicate rows: 33 | YES: 270  NO: 39
+Train: 247 (YES 216) | Test: 62 (YES 54)
+
+Random Forest
+  test : accuracy=0.8871  precision=0.9608  recall=0.9074  f1=0.9333  roc_auc=0.9352  specificity=0.7500  balanced_accuracy=0.8287
+  5-fold CV (SMOTE inside each fold): accuracy=0.9151±0.0360  precision=0.9455±0.0252  recall=0.9585±0.0300  f1=0.9517±0.0206  roc_auc=0.9091±0.1008  balanced_accuracy=0.7864±0.0927
+  confusion matrix [[TN FP] [FN TP]]: [[6, 2], [5, 49]]
+
+XGBoost
+  test : accuracy=0.8871  precision=0.9608  recall=0.9074  f1=0.9333  roc_auc=0.9537  specificity=0.7500  balanced_accuracy=0.8287
+  5-fold CV (SMOTE inside each fold): accuracy=0.9069±0.0368  precision=0.9408±0.0195  recall=0.9537±0.0368  f1=0.9469±0.0216  roc_auc=0.9206±0.0604  balanced_accuracy=0.7649±0.0796
+  confusion matrix [[TN FP] [FN TP]]: [[6, 2], [5, 49]]
+
+Best model (highest CV ROC-AUC): XGBoost   | always-'YES' baseline accuracy: 0.8710
+  brief target Accuracy >= 0.95: 0.8871 -> NOT met
+  brief target F1-score >= 0.95: 0.9333 -> NOT met
+  brief target ROC-AUC >= 0.99: 0.9537 -> NOT met
+  saved figure 12_roc_curves.png
+  saved figure 13_confusion_matrices.png
+  saved figure 14_learning_curves.png
+  saved figure 15_feature_importance.png
+  saved figure 16_model_comparison.png
+  saved figure 17_cross_validation.png
