@@ -46,14 +46,14 @@ python scripts/capture_screenshots.py      # needs: pip install playwright, and 
 python scripts/build_submission.py         # needs: pip install python-docx, and MS Word
 ```
 
-Fill in `scripts/submission_details.py` before the last step.
+Before the last step, copy `scripts/submission_details.example.py` to `scripts/submission_details.py` and fill it in. That file and the finished report hold personal details, so they are not in git.
 
 ## Folders
 
 - `src/`: preprocessing, charts, models, training
 - `app/`: website
 - `data/`, `models/`: dataset, saved models and scores
-- `reports/`: charts, screenshots and the report
+- `reports/`: charts and screenshots (the report is also written here)
 - `generated_reports/`: reports written by the website (not in git)
 
 ## Dataset

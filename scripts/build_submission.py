@@ -43,7 +43,7 @@ pages = int(re.search(r"Pages:\s*(\d+)", res.stdout).group(1))
 pdf_src = os.path.join(ROOT, "reports", "Lung_Cancer_Risk_Prediction_Report.pdf")
 
 # 3. zip
-SOURCE = ["app", "src", "scripts", "tests", "data", "models", "reports/figures", "reports/training_log.txt", "README.md"]
+SOURCE = ["app", "src", "scripts", "tests", "data", "models", "reports/figures", "reports/training_log.txt", "start_website.bat", "README.md"]
 SKIP_DIRS = {"__pycache__", ".ipynb_checkpoints"}
 zip_path = os.path.join(OUT_DIR, base + ".zip")
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:

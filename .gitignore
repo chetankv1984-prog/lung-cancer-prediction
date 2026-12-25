@@ -9,3 +9,6 @@ submission/
 .vscode/
 .idea/
 *.log
+scripts/submission_details.py
+reports/*.docx
+reports/*.pdf
